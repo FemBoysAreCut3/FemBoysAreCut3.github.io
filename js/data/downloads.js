@@ -3,9 +3,10 @@ export const sections = [
         id: "femcraft",
         title: "FemCraft",
         items: [
-            { title: "FemCraft", url: "https://modrinth.com/modpack/femcraftclient", description: "The best Client/Modpack for Latest Minecraft" },
-            { title: "FemCraft Installer", url: "https://github.com/FemCraftClient/FemCraft-Installer/releases", description: "Installer for FemCraft" },
+            { title: "FemCraft Client Installer", url: "https://github.com/FemCraftClient/FemCraft-Installer/releases", description: "Installer for FemCraft Client (Compatible with Every Launcher)" },
             { title: "FemCraft Meteor Addon", url: "https://github.com/FemCraftClient/Update/raw/refs/heads/main/26.3/femcraft-meteor-addon.jar", description: "Meteor addon for FemCraft" },
+            { title: "FemCraft API", url: "https://modrinth.com/plugin/femcraftapi", description: "My new Server API allows you to communicate between the FemCraft client and the server." },
+            { title: "FemCraft Themes", url: "https://github.com/FemCraftClient/Themes", description: "Premade Themes for my FemCraft Client" },
         ],
     },
     {
@@ -35,8 +36,10 @@ export const sections = [
             { title: "Pings", url: "https://modrinth.com/plugin/dcpings", description: "Pings in Minecraft just like on Discord." },
             { title: "StairFix", url: "https://modrinth.com/plugin/stairfix", description: "Fixes Minecrafts Stupid Stair Crafting Recipe" },
             { title: "ConfigSearcher", url: "https://modrinth.com/plugin/configsearcher", description: "Finds strings in your Configs and Plugins" },
+            { title: "PlayerSimulator", url: "https://github.com/FemBoysAreCut3/PlayerSimulator/releases", description: "Create fake players on your Minecraft server to test out commands and plugins" },
             { title: "ProtocolSupport", url: "https://modrinth.com/plugin/protocolsupport", description: "Adds 1.4.7-1.17 clients support to your spigot 1.8-1.18.2 server" },
             { title: "ProtocolSupportBungee", url: "https://modrinth.com/plugin/protocolsupportbungee", description: "Add 1.4.7, 1.5.2, 1.6.* clients passtrough support to your bungeecord" },
+            { title: "ViaPreNetty", url: "https://github.com/ViaVersionAddons/ViaPreNetty/releases", description: "Adds 1.0 - 1.6 clients support to ViaRewind" },
             { title: "BleXploit", url: "https://modrinth.com/plugin/blexploit", description: "Minecraft Spigot Troll Plugin - development since 2014 with over 100 troll features and GUI." },
             { title: "MOTDCrashPlugin", url: "https://github.com/FemBoysAreCut3/MOTDCrashPlugin", description: "If you put the plugin on a Minecraft server and the server is entered in the server list of the victim than crashes his entire game, the whole thing goes on and on until he deletes the file under '%appdata%\\.minecraft\\servers.dat'." },
             { title: "GriefPlugin Collection", url: "https://github.com/AkotoWeed/GriefPlugins/archive/refs/heads/main.zip", description: "GriefPlugins Collected by Me" },
