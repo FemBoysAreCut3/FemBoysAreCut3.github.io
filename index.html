@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="css/base.css?v=15">
     <link rel="stylesheet" href="css/layout.css?v=15">
     <link rel="stylesheet" href="css/components.css?v=15">
-    <link rel="stylesheet" href="css/tool.css?v=15">
+    <link rel="stylesheet" href="css/tool.css?v=16">
 </head>
 <body>
     <div id="bg-frames" class="bg-frames" aria-hidden="true"></div>
@@ -73,6 +73,23 @@
                     </div>
                 </article>
             </section>
+            <section id="youtube-banner" class="page" data-page>
+                <article class="tool tool--wide card" data-bar-surface>
+                    <h1>YouTube Banner Converter</h1>
+                    <p>Choose, drop or paste images. They get stretched onto the banner area (2120 × 1193).</p>
+
+                    <input id="banner-input" class="is-hidden" type="file" accept="image/*" multiple>
+                    <div class="tool__form">
+                        <button type="button" id="banner-pick" data-bar-surface>Choose images</button>
+                        <button type="button" id="banner-all" data-bar-surface hidden>Download all</button>
+                        <button type="button" id="banner-clear" data-bar-surface hidden>Clear</button>
+                    </div>
+
+                    <p id="banner-error" class="tool__error" role="alert" hidden></p>
+
+                    <ul id="banner-list" class="banner-list"></ul>
+                </article>
+            </section>
         </main>
 
         <footer class="site-footer">
@@ -84,5 +101,6 @@
     <noscript><p class="noscript">This page needs JavaScript to show its content.</p></noscript>
     <script type="module" src="js/main.js?v=15"></script>
     <script type="module" src="js/tools/discord-icon.js"></script>
+    <script type="module" src="js/tools/youtube-banner.js"></script>
 </body>
 </html>

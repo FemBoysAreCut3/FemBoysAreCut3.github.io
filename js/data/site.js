@@ -17,6 +17,7 @@ export const socialLinks = [
 
 export const toolsMenu = [
     { label: "Discord Server Icon Downloader", url: "#discord-icon", external: false },
+    { label: "YouTube Banner Converter", url: "#youtube-banner", external: false },
     { label: "YouTube MP4/MP3 Downloader", url: "https://notube.cc/", external: false },
     { label: "Free Web Proxy", url: "https://proxygratis.id/de", external: false },
     { label: "Free VM in Browser", url: "https://www.apponfly.com/", external: false },
