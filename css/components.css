@@ -325,7 +325,16 @@
     background: linear-gradient(var(--color-action), var(--color-action)) padding-box, var(--rainbow) border-box;
 }
 
-.music-btn--small { width: 32px; height: 32px; }
+.music-btn--small {
+    width: 28px;
+    height: 28px;
+    align-self: flex-start;
+    margin-top: -4px;
+    box-shadow: 0 0 0 3px var(--color-black), 0 2px 0 3px var(--color-btn-shadow);
+}
+
+.music-btn--small:hover { box-shadow: 0 0 0 3px var(--color-black), 0 3px 0 3px var(--color-btn-shadow); }
+.music-btn--small:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--color-black), 0 0 0 3px var(--color-btn-shadow); }
 
 .music-icon {
     width: 60%;
