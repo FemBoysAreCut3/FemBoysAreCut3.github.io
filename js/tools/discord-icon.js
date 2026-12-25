@@ -1,3 +1,6 @@
+import { t } from "../modules/i18n.js";
+import { ui } from "../data/i18n.js";
+
 const form = document.getElementById("icon-form");
 const input = document.getElementById("invite-input");
 const errorBox = document.getElementById("error");
@@ -21,14 +24,14 @@ form.addEventListener("submit", async (event) => {
     errorBox.hidden = true;
 
     const code = extractInviteCode(input.value);
-    if (!code) return showError("Please enter a valid Discord invite link.");
+    if (!code) return showError(t(ui.discord_err_invalid));
 
     try {
         const response = await fetch(`https://discord.com/api/v10/invites/${encodeURIComponent(code)}`);
-        if (!response.ok) return showError("Invite not found. Please check the link.");
+        if (!response.ok) return showError(t(ui.discord_err_notfound));
 
         const { guild } = await response.json();
-        if (!guild?.icon) return showError("This server has no icon.");
+        if (!guild?.icon) return showError(t(ui.discord_err_noicon));
 
         const url = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=512`;
         icon.src = url;
@@ -36,7 +39,6 @@ form.addEventListener("submit", async (event) => {
         iconLink.textContent = url;
         result.hidden = false;
     } catch (error) {
-        console.error(error);
-        showError("Could not reach Discord. Please try again later.");
+        showError(t(ui.discord_err_unreachable));
     }
 });

@@ -1,3 +1,6 @@
+import { t, onLang } from "./i18n.js";
+import { ui } from "../data/i18n.js";
+
 const COLLAPSED_KEY = "music-collapsed";
 
 const ICONS = {
@@ -84,9 +87,9 @@ export function initMusicUI(player) {
         const state = player.state();
 
         let label = state.title;
-        if (!state.loaded) label = "Loading music...";
-        else if (!state.hasTracks) label = "No music found";
-        else if (!label) label = "Press play";
+        if (!state.loaded) label = t(ui.music_loading);
+        else if (!state.hasTracks) label = t(ui.music_none);
+        else if (!label) label = t(ui.music_press_play);
         if (label !== lastTitle) {
             lastTitle = label;
             titleText.textContent = label;
@@ -101,7 +104,7 @@ export function initMusicUI(player) {
         if (state.playing !== lastPlaying) {
             lastPlaying = state.playing;
             playButton.innerHTML = icon(state.playing ? "pause" : "play");
-            playButton.setAttribute("aria-label", state.playing ? "Pause" : "Play");
+            playButton.setAttribute("aria-label", state.playing ? t(ui.aria_pause) : t(ui.aria_play));
             openButton.classList.toggle("is-playing", state.playing);
         }
 
@@ -118,7 +121,7 @@ export function initMusicUI(player) {
         if (state.muted !== lastMuted) {
             lastMuted = state.muted;
             muteButton.innerHTML = icon(state.muted ? "muted" : "volume");
-            muteButton.setAttribute("aria-label", state.muted ? "Unmute" : "Mute");
+            muteButton.setAttribute("aria-label", state.muted ? t(ui.aria_unmute) : t(ui.aria_mute));
         }
     }
 
@@ -177,6 +180,11 @@ export function initMusicUI(player) {
     player.onChange(render);
     render();
     requestAnimationFrame(updateMarquee);
+
+    onLang(() => {
+        lastPlaying = lastMuted = lastTitle = null;
+        render();
+    });
 
     return { refresh: updateMarquee };
 }

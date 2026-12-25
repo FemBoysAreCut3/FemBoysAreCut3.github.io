@@ -17,12 +17,12 @@ export const socialLinks = [
 ];
 
 export const toolsMenu = [
-    { label: "Discord Server Icon Downloader", url: "#discord-icon", external: false },
-    { label: "YouTube Banner Converter", url: "#youtube-banner", external: false },
-    { label: "YouTube MP4/MP3 Downloader", url: "https://notube.cc/", external: false },
-    { label: "Free Web Proxy", url: "https://proxygratis.id/de", external: false },
-    { label: "Free VM in Browser", url: "https://www.apponfly.com/", external: false },
-    { label: "Best IP Logger", url: "https://github.com/FemBoysAreCut3/Best-IP-Logger", external: false },
+    { label: { en: "Discord Server Icon Downloader", de: "Discord-Server-Icon-Downloader", fr: "Téléchargeur d'icônes de serveur Discord" }, url: "#discord-icon", external: false },
+    { label: { en: "YouTube Banner Converter", de: "YouTube-Banner-Konverter", fr: "Convertisseur de bannière YouTube" }, url: "#youtube-banner", external: false },
+    { label: { en: "YouTube MP4/MP3 Downloader", de: "YouTube-MP4/MP3-Downloader", fr: "Téléchargeur YouTube MP4/MP3" }, url: "https://notube.cc/", external: false },
+    { label: { en: "Free Web Proxy", de: "Kostenloser Web-Proxy", fr: "Proxy web gratuit" }, url: "https://proxygratis.id/de", external: false },
+    { label: { en: "Free VM in Browser", de: "Kostenlose VM im Browser", fr: "VM gratuite dans le navigateur" }, url: "https://www.apponfly.com/", external: false },
+    { label: { en: "Best IP Logger", de: "Bester IP-Logger", fr: "Meilleur IP logger" }, url: "https://github.com/FemBoysAreCut3/Best-IP-Logger", external: false },
 ];
 
 const frameFiles = (prefix, count) =>

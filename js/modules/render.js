@@ -1,3 +1,6 @@
+import { t, onLang } from "./i18n.js";
+import { languages, ui } from "../data/i18n.js";
+import { setLang, getLang } from "./i18n.js";
 
 function el(tag, { className, text, attrs } = {}) {
     const node = document.createElement(tag);
@@ -7,12 +10,19 @@ function el(tag, { className, text, attrs } = {}) {
     return node;
 }
 
-function externalLink(label, url, className) {
-    return el("a", {
+function bindText(node, value) {
+    onLang(() => {
+        node.textContent = t(value);
+    });
+    return node;
+}
+
+function externalLink(value, url, className) {
+    const node = el("a", {
         className,
-        text: label,
         attrs: { href: url, target: "_blank", rel: "noopener noreferrer" },
     });
+    return bindText(node, value);
 }
 
 function faviconUrl({ icon, iconDomain, url }) {
@@ -52,14 +62,14 @@ export function renderSocialLinks(container, links) {
 export function renderPages(container, sections) {
     for (const section of sections) {
         const page = el("section", { className: "page", attrs: { id: section.id, "data-page": "" } });
-        page.appendChild(el("h2", { className: "page__title", text: section.title, attrs: { "data-bar-surface": "" } }));
+        page.appendChild(bindText(el("h2", { className: "page__title", attrs: { "data-bar-surface": "" } }), section.title));
 
         const grid = el("ul", { className: "download-grid" });
         for (const item of section.items) {
             const card = el("li", { className: "download-card", attrs: { "data-bar-surface": "" } });
             card.appendChild(externalLink(item.title, item.url, "download-card__link"));
             if (item.description) {
-                card.appendChild(el("p", { className: "download-card__description", text: item.description }));
+                card.appendChild(bindText(el("p", { className: "download-card__description" }), item.description));
             }
             grid.appendChild(card);
         }
@@ -68,13 +78,13 @@ export function renderPages(container, sections) {
     }
 }
 
-function renderDropdown(label, links) {
+function renderDropdown(labelValue, links) {
     const item = el("li", { className: "nav-item dropdown" });
     const toggle = el("button", {
         className: "dropdown__toggle",
-        text: label,
         attrs: { type: "button", "aria-haspopup": "true", "aria-expanded": "false" },
     });
+    bindText(toggle, labelValue);
     const menu = el("ul", { className: "dropdown__menu", attrs: { "data-bar-surface": "" } });
     for (const link of links) {
         const li = el("li");
@@ -89,20 +99,46 @@ export function renderNav(nav, sections, toolsMenu) {
     const list = el("ul", { className: "main-nav__list" });
 
     const home = el("li", { className: "nav-item" });
-    home.appendChild(el("a", { className: "nav-link", text: "Home", attrs: { href: "#home" } }));
+    home.appendChild(bindText(el("a", { className: "nav-link", attrs: { href: "#home" } }), ui.nav_home));
     list.appendChild(home);
 
-    const downloadLinks = sections.map((s) => el("a", { text: s.title, attrs: { href: `#${s.id}` } }));
-    list.appendChild(renderDropdown("Downloads", downloadLinks));
+    const downloadLinks = sections.map((s) => bindText(el("a", { attrs: { href: `#${s.id}` } }), s.title));
+    list.appendChild(renderDropdown(ui.nav_downloads, downloadLinks));
 
     if (toolsMenu.length) {
-        const toolLinks = toolsMenu.map((t) =>
-            t.external === false
-                ? el("a", { text: t.label, attrs: { href: t.url } })
-                : externalLink(t.label, t.url)
+        const toolLinks = toolsMenu.map((item) =>
+            item.external === false
+                ? bindText(el("a", { attrs: { href: item.url } }), item.label)
+                : externalLink(item.label, item.url)
         );
-        list.appendChild(renderDropdown("Tools", toolLinks));
+        list.appendChild(renderDropdown(ui.nav_tools, toolLinks));
     }
 
     nav.appendChild(list);
+}
+
+export function renderLangSwitch(container) {
+    if (!container) return;
+    const buttons = [];
+    for (const lang of languages) {
+        const button = el("button", {
+            className: "lang-btn",
+            attrs: { type: "button", "data-lang": lang.code, title: lang.label },
+        });
+        button.append(
+            el("span", { className: "lang-btn__flag", text: lang.flag, attrs: { "aria-hidden": "true" } }),
+            el("span", { className: "lang-btn__label", text: lang.label })
+        );
+        button.addEventListener("click", () => setLang(lang.code));
+        container.appendChild(button);
+        buttons.push(button);
+    }
+    onLang(() => {
+        container.setAttribute("aria-label", t(ui.lang_label));
+        for (const button of buttons) {
+            const active = button.dataset.lang === getLang();
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+        }
+    });
 }

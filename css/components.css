@@ -424,3 +424,34 @@
     from { transform: rotate(-1deg) scale(0.9); opacity: 0; }
     to { transform: rotate(-1deg) scale(1); opacity: 1; }
 }
+
+.lang-switch {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+}
+
+.lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--color-bar-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.lang-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.lang-btn.is-active {
+    background: var(--color-action, rgba(255, 255, 255, 0.4));
+    transform: rotate(-2deg);
+}
+
+.lang-btn__flag { font-size: 1.1rem; -webkit-text-stroke: 0; }

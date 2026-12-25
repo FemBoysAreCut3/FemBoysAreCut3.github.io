@@ -1,3 +1,6 @@
+import { t } from "../modules/i18n.js";
+import { ui } from "../data/i18n.js";
+
 const AREA = { x: 0, y: 420, w: 2120, h: 353 };
 
 const card = document.querySelector("#youtube-banner .tool");
@@ -45,7 +48,7 @@ async function handle(files) {
     try {
         await ready;
     } catch {
-        errorBox.textContent = "Could not load the banner template.";
+        errorBox.textContent = t(ui.banner_err_template);
         errorBox.hidden = false;
         return;
     }
@@ -55,7 +58,7 @@ async function handle(files) {
         try {
             image = await loadImage(file);
         } catch {
-            errorBox.textContent = `Could not read ${file.name}.`;
+            errorBox.textContent = t(ui.banner_err_read).replace("%s", file.name);
             errorBox.hidden = false;
             continue;
         }
@@ -73,7 +76,7 @@ async function handle(files) {
 
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.textContent = `Download ${entry.name}`;
+        link.textContent = t(ui.banner_download).replace("%s", entry.name);
         link.addEventListener("click", () => download(entry));
         item.append(canvas, link);
         list.prepend(item);

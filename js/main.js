@@ -5,10 +5,14 @@ import { initOverlay } from "./modules/overlay.js";
 import { createMusic } from "./modules/music.js";
 import { initMusicUI } from "./modules/music-ui.js";
 import { initNavigation } from "./modules/navigation.js";
-import { renderNav, renderPages, renderSocialLinks } from "./modules/render.js";
+import { renderNav, renderPages, renderSocialLinks, renderLangSwitch } from "./modules/render.js";
 import { startTitleAnimation } from "./modules/title-animation.js";
+import { onLang, applyStatic } from "./modules/i18n.js";
 
 const $ = (id) => document.getElementById(id);
+
+onLang(applyStatic);
+renderLangSwitch($("lang-switch"));
 
 $("site-title-text").textContent = site.name;
 const logo = $("site-logo");
